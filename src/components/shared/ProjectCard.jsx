@@ -5,11 +5,11 @@ const ProjectCard = ({ project, featured = false }) => {
 
   return (
     <article
-      className={`reveal group relative grid gap-6 ${featured ? "xl:grid-cols-12 xl:gap-10" : ""}`}
+      className={`group relative grid gap-6 ${featured ? "xl:grid-cols-12 xl:gap-10" : ""}`}
     >
       {/* Title text sits behind the image so a failed load still shows something meaningful. */}
       <div
-        className={`relative aspect-[2/1] overflow-hidden rounded-lg border border-line bg-surface transition-colors group-hover:border-accent ${featured ? "xl:col-span-7" : ""}`}
+        className={`relative aspect-[2/1] overflow-hidden rounded-lg border border-line bg-surface transition-colors group-hover:border-muted ${featured ? "xl:col-span-7" : ""}`}
       >
         <span className="text-display absolute inset-0 grid place-items-center p-6 text-center text-3xl text-muted">
           {title}
@@ -22,13 +22,13 @@ const ProjectCard = ({ project, featured = false }) => {
           loading="lazy"
           decoding="async"
           onError={(e) => (e.currentTarget.style.display = "none")}
-          className="relative size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04]"
+          className="relative size-full object-cover object-top"
         />
       </div>
 
       <div className={featured ? "xl:col-span-5 xl:self-end" : ""}>
-        <p className="font-mono text-xs text-muted"><span className="text-accent">
-          {year}</span> · {role}
+        <p className="tabular-nums text-xs text-muted">
+          {year} · {role}
         </p>
         <h3 className={`text-display mt-2 break-words ${featured ? "text-4xl sm:text-5xl" : "text-3xl"}`}>
           {url ? (
@@ -43,7 +43,7 @@ const ProjectCard = ({ project, featured = false }) => {
               <ArrowUpRight
                 size={22}
                 aria-hidden="true"
-                className="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
               <span className="sr-only">(visit live site, opens in a new tab)</span>
             </a>
@@ -52,7 +52,7 @@ const ProjectCard = ({ project, featured = false }) => {
           )}
         </h3>
         <p className="mt-3 max-w-[60ch] text-muted">{summary}</p>
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted" aria-label="Technologies">
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 tabular-nums text-xs text-muted" aria-label="Technologies">
           {stack.map((tech) => (
             <li key={tech}>{tech}</li>
           ))}

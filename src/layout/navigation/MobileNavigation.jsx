@@ -55,7 +55,7 @@ const MobileNavigation = ({ open, setOpen }) => {
               <li
                 key={item.href}
                 className="animate-rise"
-                style={{ animationDuration: "0.45s", animationDelay: `${60 + i * 50}ms` }}
+                style={{ animationDuration: "200ms", animationDelay: `${i * 40}ms` }}
               >
                 <a
                   ref={i === 0 ? firstLinkRef : undefined}
@@ -64,12 +64,12 @@ const MobileNavigation = ({ open, setOpen }) => {
                   className="font-display flex items-baseline justify-between py-5 text-4xl"
                 >
                   {item.label}
-                  <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                  <span className="tabular-nums text-xs text-muted">0{i + 1}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <div className="mt-auto flex gap-6 pt-10 font-mono text-sm text-muted">
+          <div className="mt-auto flex gap-6 pt-10 tabular-nums text-sm text-muted">
             <a href={links.github} target="_blank" rel="noopener noreferrer" className="link-underline">
               GitHub
             </a>
