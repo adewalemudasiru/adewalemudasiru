@@ -4,7 +4,7 @@ const Footer = () => (
   <footer className="border-t border-line">
     <div className="container-page grid gap-10 py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-16">
       <div>
-        <p className="font-display text-2xl">{profile.name}</p>
+        <p className="text-lg font-medium">{profile.name}</p>
         <p className="mt-1 text-muted">
           {profile.role} — React, TypeScript, Tailwind CSS.
         </p>
@@ -38,7 +38,7 @@ const Footer = () => (
         </li>
       </ul>
     </div>
-    <div className="container-page flex items-center justify-between border-t border-line py-6 font-mono text-xs text-muted">
+    <div className="container-page flex items-center justify-between border-t border-line py-6 tabular-nums text-xs text-muted">
       <span>
         © {new Date().getFullYear()} {profile.name}
       </span>

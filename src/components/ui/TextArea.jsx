@@ -9,7 +9,7 @@ export const TextArea = ({ className, value = "", maxLength = 1000, ...props }) 
       className={twMerge(fieldClass, "resize-y", className)}
       {...props}
     />
-    <p className="mt-1 text-right font-mono text-xs text-muted" aria-live="off">
+    <p className="mt-1 text-right tabular-nums text-xs text-muted" aria-live="off">
       {value.length}/{maxLength}
     </p>
   </div>

@@ -40,8 +40,7 @@ export const projects = [
     year: "2024",
     stack: ["React", "TypeScript", "Tailwind CSS"],
     image: shareshopship,
-    // shortcut: live URL omitted — https://shareshopship.com did not respond during the Nov 2026 link check; restore once reachable.
-    url: null,
+    url: "https://shareshopship.com",
   },
   {
     title: "Corporate Setup",
@@ -88,11 +87,24 @@ export const projects = [
 export const skills = [
   {
     group: "Frontend engineering",
-    items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+    items: [
+      "React",
+      "Vue",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+    ],
   },
   {
     group: "Product interfaces",
-    items: ["Admin dashboards", "Dynamic form builders", "Real-time chat UI", "API integration"],
+    items: [
+      "Admin dashboards",
+      "Dynamic form builders",
+      "Real-time chat UI",
+      "API integration",
+    ],
   },
   {
     group: "Design collaboration",
@@ -106,42 +118,42 @@ export const skills = [
 
 export const experience = [
   {
-    role: "Volunteer Frontend Developer",
+    role: "Volunteer frontend developer",
     company: "Corporate Setup",
     period: "Ongoing",
     description:
       "Redesigned client and admin interfaces for company incorporation, registration and staff training workflows.",
   },
   {
-    role: "Freelance Web Developer",
+    role: "Freelance web developer",
     company: "DK Homes",
     period: "2026",
     description:
       "Designed and built a WordPress website for a real estate company, giving it a professional online presence for its services and property listings.",
   },
   {
-    role: "Frontend Developer",
+    role: "Frontend developer",
     company: "Tecton Studio",
     period: "2025–2026",
     description:
       "Built and integrated admin dashboard interfaces from Figma designs, including a dynamic form builder, a real-time chat feature and API integrations.",
   },
   {
-    role: "Freelance UI/UX Designer & Frontend Developer",
+    role: "Freelance UI/UX designer & frontend developer",
     company: "Yusfaith Portfolio",
     period: "2025",
     description:
       "Redesigned an existing personal portfolio with a modern UI structure and improved responsiveness using React and Tailwind CSS.",
   },
   {
-    role: "Frontend Developer",
+    role: "Frontend developer",
     company: "Crown Reformed",
     period: "2024–2025",
     description:
       "Migrated the church's website from WordPress to React, TypeScript and Tailwind CSS.",
   },
   {
-    role: "Freelance Frontend Developer",
+    role: "Freelance frontend developer",
     company: "ShareShopShip",
     period: "2024",
     description:

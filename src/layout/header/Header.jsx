@@ -14,7 +14,7 @@ const Header = () => {
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <a
           href="/#top"
-          className="font-display text-2xl leading-none tracking-tight"
+          className="text-lg leading-none font-medium"
           onClick={() => setMenuOpen(false)}
         >
           {profile.name}

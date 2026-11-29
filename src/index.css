@@ -26,15 +26,6 @@
   color-scheme: dark;
 }
 
-/* Fallback tuned (measured) to Instrument Serif's width so the headline doesn't reflow when the web font swaps in. */
-@font-face {
-  font-family: "Instrument Serif Fallback";
-  src: local("Times New Roman"), local("Times");
-  size-adjust: 84.1%;
-  ascent-override: 117.7%;
-  descent-override: 36.9%;
-}
-
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -45,9 +36,8 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: color-mix(in srgb, var(--accent) 12%, var(--bg));
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
 }
 
 @layer base {
@@ -80,8 +70,8 @@
 @utility text-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.02;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 @utility link-underline {
@@ -90,8 +80,8 @@
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   transition:
-    text-decoration-color 0.2s,
-    color 0.2s;
+    text-decoration-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   &:hover,
   &:focus-visible {
     text-decoration-color: currentColor;
@@ -102,12 +92,12 @@
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(8px);
   }
 }
 
 @utility animate-rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes fade {
@@ -124,11 +114,11 @@
 }
 
 @utility animate-fade {
-  animation: fade 0.3s ease-out both;
+  animation: fade 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @utility animate-turn {
-  animation: turn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: turn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Nav underline that grows from the left on hover/focus. */
@@ -136,26 +126,12 @@
   background: linear-gradient(var(--accent), var(--accent)) no-repeat left bottom / 0% 2px;
   padding-bottom: 2px;
   transition:
-    background-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 0.2s;
+    background-size 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   &:hover,
   &:focus-visible {
     background-size: 100% 2px;
   }
-}
-
-/* .reveal: hidden only when index.html marked motion as OK (JS on, no reduced-motion);
-   useReveal() adds .is-visible when the element scrolls into view. */
-.motion-ok .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.motion-ok .reveal.is-visible {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

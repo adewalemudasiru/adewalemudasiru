@@ -2,11 +2,9 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./header/Header";
 import Footer from "./footer/Footer";
-import { useReveal } from "../hooks/useReveal";
 
 const RootLayout = () => {
   const { pathname, hash } = useLocation();
-  useReveal(pathname);
 
   // Router navigations (e.g. /about -> /#about) don't scroll to the hash on their own.
   useEffect(() => {
